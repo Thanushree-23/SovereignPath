@@ -1,0 +1,30 @@
+graph TD
+    subgraph "Hardware: AMD Ryzen™ AI 300 (Strix/Krackan)"
+        NPU["XDNA™ 2 NPU"]
+        Pluton["Microsoft Pluton (Secure Storage)"]
+    end
+
+    subgraph "Isolated Perception Engine (NPU-Offloaded)"
+        ScreenCapture["Screen Snapshot (Periodic)"] --> GemmaVLM["Gemma-3-4B VLM (BF16/INT8)"]
+        GemmaVLM --> PrivacyGuard["Privacy Guard (INT8 PII Filtering)"]
+    end
+
+    subgraph "Reasoning Core (On-Die)"
+        PrivacyGuard --> MoE["MoE Orchestrator (GPT-OSS-20b Sparse)"]
+        History["Project History (16K Context)"] --> MoE
+    end
+
+    subgraph "Execution & Security"
+        MoE --> ActionBridge["Local Action Bridge (Python Sandbox)"]
+        ActionBridge --> RAG["File RAG (Local Index)"]
+        ActionBridge --> Browser["Browser Automation"]
+        Pluton --- ActionBridge
+    end
+
+    subgraph "User Interaction"
+        ActionBridge --> HITL["One-Click Approval UI"]
+        HITL --> FinalAction["Executed Action"]
+    end
+
+    XDNA_Streams["XDNA 2 Isolated Streams"] --- IsolatedPerception
+    XDNA_Streams --- ReasoningCore

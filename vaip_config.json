@@ -1,0 +1,31 @@
+{
+    "target": "NPU",
+    "vaip": {
+        "compiler_config": {
+            "target": "DPU_16K",
+            "arch": "STRIX"
+        },
+        "execution_config": {
+            "num_threads": 8,
+            "stream_isolation": true,
+            "preemption": true,
+            "power_mode": "balanced",
+            "priority": "high",
+            "idle_detection": true,
+            "context_suspension": true
+        },
+        "quantization": {
+            "mixed_precision": {
+                "bf16": [
+                    "vision_encoder",
+                    "reasoning_layers"
+                ],
+                "int8": [
+                    "privacy_filter",
+                    "output_buffer"
+                ]
+            },
+            "activation_quant": "A16W8"
+        }
+    }
+}
